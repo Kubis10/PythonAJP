@@ -22,7 +22,6 @@ Dlaczego lista (list) byłaby mniej odpowiednia niż zbiór (set)?
 
 
 def pobierz_id_studenta() -> int | None:
-    """Pobiera i waliduje identyfikator studenta (dodatnia liczba całkowita)."""
     wejscie = input("Podaj ID studenta (liczba całkowita dodatnia): ").strip()
     try:
         student_id = int(wejscie)
@@ -36,7 +35,6 @@ def pobierz_id_studenta() -> int | None:
 
 
 def pobierz_nazwe_kursu(kursy: dict[str, set[int]], komunikat: str = "Podaj nazwę kursu: ") -> str | None:
-    """Pobiera nazwę kursu i sprawdza, czy istnieje w rejestrze."""
     nazwa = input(komunikat).strip()
     if nazwa not in kursy:
         print(f"Błąd: Kurs '{nazwa}' nie istnieje w rejestrze.")
@@ -45,7 +43,6 @@ def pobierz_nazwe_kursu(kursy: dict[str, set[int]], komunikat: str = "Podaj nazw
 
 
 def wyswietl_kursy(kursy: dict[str, set[int]]) -> None:
-    """1. Wyświetla wszystkie kursy oraz liczbę zapisanych studentów."""
     if not kursy:
         print("Brak kursów w rejestrze.")
         return
@@ -61,7 +58,6 @@ def wyswietl_kursy(kursy: dict[str, set[int]]) -> None:
 
 
 def dodaj_studenta(kursy: dict[str, set[int]]) -> None:
-    """2. Dodaje studenta do wskazanego kursu."""
     nazwa = pobierz_nazwe_kursu(kursy)
     if nazwa is None:
         return
@@ -78,7 +74,6 @@ def dodaj_studenta(kursy: dict[str, set[int]]) -> None:
 
 
 def usun_studenta(kursy: dict[str, set[int]]) -> None:
-    """3. Usuwa studenta ze wskazanego kursu."""
     nazwa = pobierz_nazwe_kursu(kursy)
     if nazwa is None:
         return
@@ -99,7 +94,6 @@ def usun_studenta(kursy: dict[str, set[int]]) -> None:
 
 
 def wyswietl_kursy_studenta(kursy: dict[str, set[int]]) -> None:
-    """4. Wyświetla wszystkie kursy, na które zapisany jest wybrany student."""
     student_id = pobierz_id_studenta()
     if student_id is None:
         return
@@ -113,7 +107,6 @@ def wyswietl_kursy_studenta(kursy: dict[str, set[int]]) -> None:
 
 
 def wyswietl_wspolnych_studentow(kursy: dict[str, set[int]]) -> None:
-    """5. Wyświetla studentów zapisanych na oba wskazane kursy (część wspólna)."""
     kurs1 = pobierz_nazwe_kursu(kursy, "Podaj nazwę pierwszego kursu: ")
     if kurs1 is None:
         return
@@ -131,7 +124,6 @@ def wyswietl_wspolnych_studentow(kursy: dict[str, set[int]]) -> None:
 
 
 def wyswietl_roznice_symetryczna(kursy: dict[str, set[int]]) -> None:
-    """6. Wyświetla studentów zapisanych na dokładnie jeden z dwóch kursów."""
     kurs1 = pobierz_nazwe_kursu(kursy, "Podaj nazwę pierwszego kursu: ")
     if kurs1 is None:
         return
@@ -149,7 +141,6 @@ def wyswietl_roznice_symetryczna(kursy: dict[str, set[int]]) -> None:
 
 
 def wyswietl_menu() -> None:
-    """Wyświetla główne menu programu."""
     print("\n========== REJESTR KURSÓW ==========")
     print("1. Wyświetl kursy i liczbę zapisanych studentów")
     print("2. Dodaj studenta do kursu")
